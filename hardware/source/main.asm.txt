@@ -1,0 +1,35 @@
+partdown 3
+assembly "Pulse and speed counter" {
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use charger = part("charger.part")
+  use pcb = part("pcb.part")
+  use plugs = part("plugs.part")
+  use xiao = part("xiao.part")
+  use lora = part("lora.part")
+  use bracket = part("bracket.part")
+  use proximity = part("proximity.part")
+  param lift = 0 deg in 0..60 deg "Tip the pack out"
+  param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  joint lid_on = fixed(case.home, lid.home, same_way: true)
+  // The pack tips about its lower edge at the hinge end
+  frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
+  joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
+  joint cover_on = fixed(pack.home, cover.home, same_way: true)
+  joint cell_in = fixed(pack.cell_seat, cell.foot)
+  joint charger_in = fixed(pack.board_seat, charger.foot)
+
+  // The circuit board lies on the case's three posts
+  joint pcb_in = fixed(case.home, pcb.home, same_way: true)
+  joint plugs_in = fixed(case.home, plugs.home, same_way: true)
+  joint xiao_in = fixed(case.home, xiao.home, same_way: true)
+  joint lora_in = fixed(case.home, lora.home, same_way: true)
+
+  // The bracket goes on the machine's frame. Here it stands beside the case, for show
+  frame machine = place(origin: [-105 mm, 36 mm, 0], z: [0, 0, 1])
+  joint bracket_at = fixed(machine, bracket.home, same_way: true)
+  joint proximity_in = fixed(bracket.sensor_seat, proximity.seat, same_way: true)
+}

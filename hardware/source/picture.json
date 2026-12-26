@@ -1,0 +1,436 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "pcb": "pcb",
+  "plugs": "connector",
+  "xiao": "pcb_black",
+  "lora": "pcb_black",
+  "bracket": "teal",
+  "proximity": "steel"
+ },
+ "cutaway": {
+  "hide": [
+   "lid"
+  ],
+  "cut": [
+   "case",
+   "pack",
+   "cover"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 15.5,
+   "remove": "+"
+  },
+  "view": [
+   -0.25,
+   0.85,
+   1.0
+  ],
+  "scene": [
+   {
+    "name": "frame",
+    "box": [
+     200,
+     112,
+     6
+    ],
+    "at": [
+     -42,
+     80,
+     -3
+    ],
+    "look": "#8f9aa3",
+    "round": 1
+   },
+   {
+    "name": "wheel",
+    "cylinder": [
+     46,
+     10
+    ],
+    "axis": "y",
+    "at": [
+     -139,
+     7,
+     32
+    ],
+    "look": "#5d6d7a"
+   },
+   {
+    "name": "hub",
+    "cylinder": [
+     13,
+     20
+    ],
+    "axis": "y",
+    "at": [
+     -139,
+     8,
+     32
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "shaft",
+    "cylinder": [
+     7,
+     60
+    ],
+    "axis": "y",
+    "at": [
+     -139,
+     -10,
+     32
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "bolt_0",
+    "cylinder": [
+     5.5,
+     5
+    ],
+    "axis": "y",
+    "at": [
+     -105.0,
+     14.2,
+     32.0
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "bolt_1",
+    "cylinder": [
+     5.5,
+     5
+    ],
+    "axis": "y",
+    "at": [
+     -139.0,
+     14.2,
+     66.0
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "bolt_2",
+    "cylinder": [
+     5.5,
+     5
+    ],
+    "axis": "y",
+    "at": [
+     -173.0,
+     14.2,
+     32.00000000000001
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "bolt_3",
+    "cylinder": [
+     5.5,
+     5
+    ],
+    "axis": "y",
+    "at": [
+     -139.0,
+     14.2,
+     -2.0
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "cable_1",
+    "cylinder": [
+     2.2,
+     31
+    ],
+    "axis": "y",
+    "at": [
+     -105,
+     89.5,
+     32
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_2",
+    "cylinder": [
+     2.2,
+     24
+    ],
+    "axis": "z",
+    "at": [
+     -105,
+     105,
+     20
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_3",
+    "cylinder": [
+     2.2,
+     16
+    ],
+    "axis": "x",
+    "at": [
+     -97,
+     105,
+     10
+    ],
+    "look": "black"
+   },
+   {
+    "name": "terminals",
+    "box": [
+     34,
+     30,
+     24
+    ],
+    "at": [
+     -74,
+     105,
+     12
+    ],
+    "look": "grey",
+    "round": 2
+   },
+   {
+    "name": "cable_4",
+    "cylinder": [
+     2.2,
+     31
+    ],
+    "axis": "y",
+    "at": [
+     -66,
+     75.5,
+     12
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_5",
+    "cylinder": [
+     2.2,
+     30
+    ],
+    "axis": "x",
+    "at": [
+     -51,
+     60.4,
+     12
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_6",
+    "cylinder": [
+     2.2,
+     16
+    ],
+    "axis": "y",
+    "at": [
+     -74,
+     128,
+     12
+    ],
+    "look": "black"
+   },
+   {
+    "name": "bend_105",
+    "box": [
+     4.4,
+     4.4,
+     4.4
+    ],
+    "at": [
+     -105,
+     105,
+     10
+    ],
+    "look": "black",
+    "round": 2
+   },
+   {
+    "name": "bend_66",
+    "box": [
+     4.4,
+     4.4,
+     4.4
+    ],
+    "at": [
+     -66,
+     60.4,
+     12
+    ],
+    "look": "black",
+    "round": 2
+   },
+   {
+    "name": "bend_top",
+    "box": [
+     4.4,
+     4.4,
+     4.4
+    ],
+    "at": [
+     -105,
+     105,
+     32
+    ],
+    "look": "black",
+    "round": 2
+   }
+  ],
+  "labels": {
+   "pcb": [
+    "Circuit board",
+    "joins all the parts"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "counts and runs the program"
+   ],
+   "lora": [
+    "LoRa board",
+    "sends the readings"
+   ],
+   "cell": [
+    "LiPo battery",
+    "in the snap-out pack"
+   ],
+   "charger": [
+    "USB-C charger",
+    "inside the pack"
+   ],
+   "case": [
+    "Printed case",
+    "shown cut open"
+   ],
+   "proximity": [
+    "Proximity sensor",
+    "sees each bolt pass"
+   ],
+   "bracket": [
+    "Sensor bracket",
+    "printed"
+   ],
+   "bolt_1": [
+    "Bolt on the wheel",
+    "one pulse a pass"
+   ],
+   "terminals": [
+    "Machine terminals",
+    "power the sensor"
+   ],
+   "frame": [
+    "Machine frame"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   [
+    "pack",
+    "lid"
+   ],
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   [
+    "plugs",
+    "xiao",
+    "lora"
+   ],
+   "pcb",
+   "case",
+   [
+    "bracket",
+    "proximity"
+   ]
+  ],
+  "shift": {
+   "charger": [
+    -4,
+    0,
+    0
+   ],
+   "bracket": [
+    70,
+    0,
+    0
+   ],
+   "proximity": [
+    135,
+    0,
+    0
+   ]
+  },
+  "gap": 5,
+  "labels": {
+   "pack": [
+    "Battery pack",
+    "printed, snaps out"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C",
+    "l"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh",
+    "r"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "Seeed, from the kit"
+   ],
+   "lora": [
+    "LoRa board",
+    "Wio-SX1262, 865 MHz",
+    "r"
+   ],
+   "pcb": [
+    "Circuit board",
+    "65 \u00d7 29 mm"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "bracket": [
+    "Sensor bracket",
+    "printed, if you need it"
+   ],
+   "proximity": [
+    "Proximity sensor",
+    "M12, or your own contact"
+   ],
+   "plugs": [
+    "Sockets and input chip",
+    "contact, sensor, battery",
+    "l"
+   ]
+  }
+ }
+}

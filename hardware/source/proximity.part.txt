@@ -1,0 +1,18 @@
+partdown 3
+part "Proximity sensor" {
+  bought
+  designation "Inductive proximity sensor M12, for example LJ12A3-4-Z/BX, 6 to 36 V DC, with two nuts"
+  mass 45 g
+  color "#b9bec4"
+  // rough: outline from the sellers' stated size. Thread, cable and light are left out
+  sketch barrel_plan on xy(-39 mm) { barrel = circle(d: 12 mm) }
+  barrel = extrude(barrel_plan, 51 mm)
+  sketch front_nut_plan on xy(0 mm) { nut = ngon(6, across: 17 mm) }
+  front_nut = extrude(front_nut_plan, 4 mm)
+  sketch back_nut_plan on xy(-10 mm) { nut = ngon(6, across: 17 mm) }
+  back_nut = extrude(back_nut_plan, 4 mm)
+  sketch tip_plan on barrel.end { tip = circle(d: 10.6 mm) }
+  tip = extrude(tip_plan, 5 mm)
+  color tip.sides + tip.end "#d9772b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,38 @@
+partdown 3
+part "Sensor bracket" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "ASA"
+  param wide = 44 mm in 40..60 mm "Width"
+  param tall = 46 mm in 44..70 mm "Height"
+  param thick = 6 mm in 4..8 mm "Thickness"
+  param sensor_d = 12.6 mm in 8..19 mm "Hole for the sensor"
+  let foot_long = 32 mm
+
+  // Foot that is screwed to the machine's fixed frame. Printed on its side, with the cheek on the bed: standing, the layers would pull apart at the foot
+  sketch foot_plan on xy { outline = rect(wide, foot_long, center: [0, foot_long / 2], corner: [0, 0, 2 mm, 2 mm]) }
+  foot = extrude(foot_plan, thick)
+  // Upright that carries the sensor. Its front is at y = 0
+  sketch wall_plan on xz(0 - thick) { outline = rect(wide, tall, center: [0, tall / 2], corner: [0, 0, 2 mm, 2 mm]) }
+  wall = extrude(wall_plan, thick)
+  // A round inside corner spreads the bending
+  inner_corner = fillet(edges(foot.top, wall, concave), 3 mm)
+  // One cheek keeps the upright from shaking
+  // why: a second one would hang in the air when the bracket is printed on its side, which is the strong way
+  sketch cheeks_plan on yz(0 - wide / 2) { cheek = polygon([[1 mm, 1 mm], [foot_long - 2 mm, 1 mm], [foot_long - 2 mm, thick + 2 mm], [thick, tall - 6 mm], [1 mm, tall - 6 mm]]) }
+  cheek = extrude(cheeks_plan, 5 mm)
+  // Slots, so that the foot can slide 10 mm toward the target before the screws are tightened
+  sketch slots_plan on foot.top { slots = repeat(slot(from: [0, 12.5 mm], to: [0, 22.5 mm], width: 4.6 mm), at: [[-10 mm, 0], [10 mm, 0]]) }
+  foot_slots = cut(slots_plan)
+  // An M12 sensor is clamped here between its own two nuts
+  sketch sensor_plan on wall.front { hole = circle(d: sensor_d, center: [0, 32 mm]) }
+  sensor_hole = cut(sensor_plan, depth: thick)
+  // Or an MC-38 magnet switch is screwed on here with two M3 screws
+  // rough: the screw distance differs from seller to seller, so these are slots
+  sketch switch_plan on wall.front { slots = repeat(slot(from: [-3.5 mm, 0], to: [3.5 mm, 0], width: 3.4 mm), at: [[-11 mm, 13.5 mm], [11 mm, 13.5 mm]]) }
+  switch_slots = cut(switch_plan, depth: thick)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame sensor_seat = place(origin: [0, 0, 32 mm], z: [0, -1, 0])
+  frame print_bed = place(origin: [0 - wide / 2, 16 mm, 20 mm], z: [-1, 0, 0])
+}

@@ -1,0 +1,57 @@
+{
+ "title": "Push on the sensor",
+ "format": "5.159",
+ "target": 2,
+ "body": "bracket",
+ "inputs": [
+  "bracket.sensor_d",
+  "bracket.thick"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1dzis0i2166136261;axis=z;parts=1q0u4,1,0 3iv3f,1,0 4w1e5,1,0 6rznd,1,0 7vwtd,1,1 bpv4o,1,0 fgkxd,1,0 n3jws,1,0 nk2mj,1,0 rvjac,1,0 yxkth,1,0;7vwtd:contact=-22,22,-9.8,9.8 0,32,0,32 0,46,23.5,40.5;bracket.sensor_d @ bracket.sensor_d:mm1:12.6 @ bracket.sensor_d=12.6;bracket.thick @ bracket.thick:mm1:6 @ bracket.thick=6;#=1bgd49f",
+  "strength": "formed=",
+  "answer": "source=d1dzis0i2166136261;axis=z;solid=3778752794;strength=1417940527;up=[0,0,1];asked=1470967748;seconds=8",
+  "edges": "gy1mwg=x -14~-6 -22~22 middle min0:-7.7 min1:-12.3,y 13.5~21.5 6~32 middle min2:22.5 max3:12.5|foot_slots flat [-1,0,0] from [-7.7,12.5,0] to [-7.7,22.5,6] 0t7z-m3x4-100-rsjj-@6q2b|foot_slots flat [1,0,0] from [-12.3,12.5,0] to [-12.3,22.5,6] 0t7z-m3x4-100-l2g9-@vpui|foot_slots concave [0,0,-1] from [-12.3,22.5,0] to [-7.7,24.8,6] 0t7z-bkrc-157-jyu7-50eh-@isnf|foot_slots concave [0,0,-1] from [-12.3,10.2,0] to [-7.7,12.5,6] 0t7z-lbb2-157-ncpy-zcx4-@6bac;1rrtryy=x 6~14 -22~22 middle min0:7.7 min1:12.3,y 13.5~21.5 6~32 middle min2:22.5 max3:12.5|foot_slots flat [1,0,0] from [7.7,12.5,0] to [7.7,22.5,6] 0t7z-s0yb-100-5ubg-@iwzz|foot_slots flat [-1,0,0] from [12.3,12.5,0] to [12.3,22.5,6] 0t7z-s0yb-100-334u-@kfds|foot_slots concave [0,0,-1] from [7.7,22.5,0] to [12.3,24.8,6] 0t7z-seke-157-zcx4-ncpy-@r6i0|foot_slots concave [0,0,-1] from [7.7,10.2,0] to [12.3,12.5,6] 0t7z-em1k-157-50eh-jyu7-@ehh3;zlx3uo=x 0~0 -22~22 middle min0:-6.3 max0:6.3,y -17~-17 0~0 near min:0 min:0,z 32~32 0~46 middle max0:38.3 min0:25.7|sensor_hole hole [0,1,0] from [-6.3,0,25.7] to [6.3,6,38.3] 0t7z-lpm3-150-@1dw3"
+ },
+ "partBox": [
+  [-22,0,0],
+  [22,32,46]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "foot flat [0,0,1] from [-22,9,6] to [22,32,6] 0t7z-lpm3-77-@mva2"
+   ],
+   "between": {
+    "x": ["-14 mm","-6 mm"],
+    "y": ["13.5 mm","21.5 mm"]
+   }
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "foot flat [0,0,1] from [-22,9,6] to [22,32,6] 0t7z-lpm3-77-@mva2"
+   ],
+   "between": {
+    "x": ["6 mm","14 mm"],
+    "y": ["13.5 mm","21.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knock",
+   "faces": [
+    "wall flat [0,-1,0] from [-22,0,0] to [22,0,46] 0t7z-lpm3-91-@gtdo"
+   ],
+   "through": [0,"-17 mm","32 mm"],
+   "force": [0,"30 N",0]
+  }
+ ]
+}
